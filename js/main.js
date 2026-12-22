@@ -243,6 +243,14 @@
         drawer.classList.toggle('is-open', open);
         document.body.classList.toggle('no-scroll', open);
       });
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          toggle.classList.remove('is-open');
+          drawer.classList.remove('is-open');
+          document.body.classList.remove('no-scroll');
+        });
+      });
     }
   }
 
@@ -312,18 +320,20 @@
       card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
     }, { passive: true });
 
-    // Subtle 3D Tilt on [data-tilt]
-    document.querySelectorAll('[data-tilt]').forEach((el) => {
-      el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        el.style.transform = `perspective(1000px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) scale3d(1.015, 1.015, 1.015)`;
+    // Subtle 3D Tilt on [data-tilt] (Desktop / Fine Pointer Only)
+    if (isFinePointer) {
+      document.querySelectorAll('[data-tilt]').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          el.style.transform = `perspective(1000px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) scale3d(1.015, 1.015, 1.015)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
+        });
       });
-      el.addEventListener('mouseleave', () => {
-        el.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1)';
-      });
-    });
+    }
 
     // Magnetic Pull on Luxury Buttons
     if (isFinePointer && typeof gsap !== 'undefined') {

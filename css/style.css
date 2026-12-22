@@ -629,6 +629,7 @@ ul {
 .main-content {
   position: relative;
   z-index: 2;
+  overflow-x: clip;
 }
 
 .container {
@@ -2518,16 +2519,169 @@ ul {
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 76px 0;
+  :root {
+    --nav-height: 70px;
   }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .page-hero {
+    padding: calc(var(--nav-height) + 42px) 0 36px;
+  }
+
   .container,
   .nav-container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
+
+  /* Navbar & Drawer Mobile */
+  .navbar.scrolled {
+    height: 66px;
+  }
+
+  .nav-logo-frame {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-brand-name {
+    font-size: 0.96rem;
+    letter-spacing: 0.18em;
+  }
+
+  .nav-brand-tag {
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
+
+  .mobile-drawer {
+    padding: 86px 24px 28px;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer-link {
+    font-size: 1.35rem;
+    padding: 9px 0;
+  }
+
+  /* Hero Mobile */
+  .hero {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 22px) 0 54px;
+  }
+
+  .hero-grid {
+    gap: 34px;
+  }
+
+  .hero-tagline-pill {
+    padding: 6px 14px;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.45rem, 11.5vw, 3.4rem);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-roles {
+    font-size: 0.72rem;
+    gap: 6px 8px;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+  }
+
+  .hero-cta-line {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-frame {
+    padding: 8px;
+  }
+
+  .hero-frame-inner {
+    min-height: 220px;
+    aspect-ratio: 16 / 10.5;
+  }
+
+  .vf-rec {
+    top: 12px;
+    font-size: 0.6rem;
+    padding: 3px 10px;
+  }
+
+  .vf-corner {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-float-card {
+    position: static;
+    margin-top: 14px;
+    padding: 13px 16px;
+  }
+
+  .hero-float-card img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-float-stat {
+    top: -14px;
+    right: 12px;
+    padding: 10px 14px;
+  }
+
+  .hero-float-stat strong {
+    font-size: 1.2rem;
+  }
+
+  .btn-group {
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 13px 22px;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+  }
+
+  .section-header {
+    margin-bottom: 34px;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  /* Grids Mobile */
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
+
+  .stat-card {
+    padding: 22px 14px;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
   .services-grid,
   .creative-skills-grid,
   .personal-grid,
@@ -2539,28 +2693,174 @@ ul {
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
+
   .software-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
+
+  .software-card {
+    padding: 20px 14px;
+  }
+
+  .service-card,
+  .pricing-card,
+  .pillar-card {
+    padding: 26px 20px;
+  }
+
+  .service-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding: 22px 20px;
   }
-  .hero-frame-inner {
-    min-height: 250px;
+
+  /* Projects Filter Horizontal Swipe Dock on Mobile */
+  .filter-bar {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px;
+    border-radius: 16px;
   }
-  .hero-float-card {
-    position: static;
-    margin-top: 16px;
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
   }
-  .hero-float-stat {
-    top: 14px;
-    right: 14px;
+
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
+
+  .project-search {
+    max-width: 100%;
+  }
+
+  .projects-count-label {
+    font-size: 0.74rem;
+  }
+
+  /* Lightbox Mobile */
+  .lightbox-modal {
+    padding: 12px;
+  }
+
+  .lightbox-media {
+    min-height: 210px;
+    max-height: 260px;
+  }
+
+  .lightbox-details {
+    padding: 22px 18px;
+    gap: 12px;
+  }
+
+  .lightbox-specs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* Testimonials Mobile */
   .featured-quote-box,
   .form-card,
   .skill-group-card {
-    padding: 28px 22px;
+    padding: 24px 18px;
+  }
+
+  .quote-mark {
+    font-size: 3.4rem;
+  }
+
+  .featured-quote-text {
+    font-size: 1.12rem;
+    margin-bottom: 20px;
+  }
+
+  .testimonials-marquee-wrap {
+    gap: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  }
+
+  /* Contact & Booking Mobile */
+  .info-item {
+    padding: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .info-item-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .info-item strong {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .service-chips {
+    gap: 8px;
+  }
+
+  .service-chip {
+    padding: 8px 14px;
+    font-size: 0.76rem;
+  }
+
+  .footer {
+    padding: 52px 0 26px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+    padding: 14px 18px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-copy .btn-group {
+    width: 100%;
+  }
+
+  .hero-copy .btn-group .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
+  .testimonial-card {
+    width: 285px;
+    padding: 20px 18px;
+  }
+
+  .marquee-item {
+    font-size: 0.92rem;
+    gap: 28px;
+  }
+
+  .marquee-track {
+    gap: 28px;
   }
 }
