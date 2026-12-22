@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking & Pricing — ABDALLAH | Photographer & Visual Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="booking">
+  <div id="site-header"></div>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow" data-hero>08 — Booking & Pricing</div>
+        <h1 class="display-title" data-hero>Let’s Plan Your <span class="text-gold">Next Project</span></h1>
+        <p class="lead-text" style="margin-top: 18px;" data-hero>
+          Choose the service you need and tell me more about your project. I’ll get back to you with the right package and a customized quotation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 16px;">
+      <div class="container">
+        <!-- Pricing Header + Currency Switcher -->
+        <div class="section-header" style="margin-bottom: 36px;" data-reveal>
+          <div>
+            <div class="eyebrow">Signature Packages</div>
+            <h2 class="section-title">Transparent <span class="text-gold">Investment</span></h2>
+          </div>
+          <div class="currency-toggle" role="group" aria-label="Currency Toggle">
+            <button class="currency-btn active" data-currency="EGP">EGP</button>
+            <button class="currency-btn" data-currency="USD">USD</button>
+          </div>
+        </div>
+
+        <!-- 3 Pricing Tiers -->
+        <div class="pricing-grid" data-stagger>
+          <article class="lux-card pricing-card" data-tilt>
+            <span class="pricing-badge">Essential</span>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; color: var(--silver-bright); margin-bottom: 8px;">Creative Session</h3>
+              <div class="pricing-amount"><span data-egp="4,500 EGP" data-usd="$150">4,500 EGP</span> <small>/ project</small></div>
+            </div>
+            <ul class="pricing-features">
+              <li>2-Hour Photography or Product Shoot</li>
+              <li>20 Professionally Retouched Stills</li>
+              <li>Cinematic Color Grading</li>
+              <li>48-Hour Express Delivery</li>
+              <li>Full Commercial Usage Rights</li>
+            </ul>
+            <a href="#bookingFormCard" class="btn btn-outline" style="margin-top: auto;">Select Essential</a>
+          </article>
+
+          <article class="lux-card pricing-card featured" data-tilt>
+            <span class="pricing-badge">Most Popular</span>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; color: var(--gold-bright); margin-bottom: 8px;">Cinematic Campaign</h3>
+              <div class="pricing-amount"><span data-egp="11,500 EGP" data-usd="$380">11,500 EGP</span> <small>/ campaign</small></div>
+            </div>
+            <ul class="pricing-features">
+              <li>Full-Day Photo + 4K Video Production</li>
+              <li>40 Retouched Stills + 3 Viral Reels</li>
+              <li>Sound Design & Pro Color Grading</li>
+              <li>Creative Direction & Storyboarding</li>
+              <li>Social Media Design Key Visuals</li>
+            </ul>
+            <a href="#bookingFormCard" class="btn btn-gold" style="margin-top: auto;">Select Cinematic</a>
+          </article>
+
+          <article class="lux-card pricing-card" data-tilt>
+            <span class="pricing-badge">Bespoke Luxury</span>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.45rem; color: var(--silver-bright); margin-bottom: 8px;">Full Brand Production</h3>
+              <div class="pricing-amount"><span data-egp="22,000 EGP" data-usd="$720">22,000 EGP</span> <small>/ full suite</small></div>
+            </div>
+            <ul class="pricing-features">
+              <li>Complete Brand Identity & Logo System</li>
+              <li>Commercial Hero Film + Cutdowns</li>
+              <li>Full Product & Editorial Shoot</li>
+              <li>High-End Photo Manipulation Key Art</li>
+              <li>Dedicated Creative Direction Support</li>
+            </ul>
+            <a href="#bookingFormCard" class="btn btn-outline" style="margin-top: auto;">Select Full Suite</a>
+          </article>
+        </div>
+
+        <!-- Booking Form Card -->
+        <div class="lux-card form-card" id="bookingFormCard" data-reveal>
+          <div class="eyebrow">Available Services</div>
+          <h2 class="section-title" style="font-size: 2rem; margin-bottom: 18px;">Booking <span class="text-gold">Information</span></h2>
+
+          <div class="service-chips">
+            <button type="button" class="service-chip" data-service="Photography Sessions">Photography Sessions</button>
+            <button type="button" class="service-chip" data-service="Video Production">Video Production</button>
+            <button type="button" class="service-chip" data-service="Video Editing">Video Editing</button>
+            <button type="button" class="service-chip" data-service="Photo Editing & Retouching">Photo Editing & Retouching</button>
+            <button type="button" class="service-chip" data-service="Graphic Design">Graphic Design</button>
+            <button type="button" class="service-chip" data-service="Branding & Visual Identity">Branding & Visual Identity</button>
+          </div>
+
+          <form id="bookingForm" class="form-grid">
+            <div class="form-field">
+              <label for="bookingName">Full Name</label>
+              <input type="text" id="bookingName" required placeholder="Your full name" />
+            </div>
+
+            <div class="form-field">
+              <label for="bookingEmail">Email Address</label>
+              <input type="email" id="bookingEmail" required placeholder="you@company.com" />
+            </div>
+
+            <div class="form-field">
+              <label for="bookingPhone">Phone Number (WhatsApp)</label>
+              <input type="tel" id="bookingPhone" required placeholder="+20 1XX XXX XXXX" />
+            </div>
+
+            <div class="form-field">
+              <label for="bookingService">Required Service</label>
+              <select id="bookingService" required>
+                <option value="">Select a service...</option>
+                <option value="Photography Sessions">Photography Sessions</option>
+                <option value="Video Production">Video Production</option>
+                <option value="Video Editing">Video Editing</option>
+                <option value="Photo Editing & Retouching">Photo Editing & Retouching</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="Branding & Visual Identity">Branding & Visual Identity</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="bookingDate">Preferred Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+
+            <div class="form-field">
+              <label for="bookingBudget">Budget Range</label>
+              <select id="bookingBudget" required>
+                <option value="">Select estimated budget...</option>
+                <option value="Under 5,000 EGP ($150)">Under 5,000 EGP ($150)</option>
+                <option value="5,000 – 12,000 EGP ($150 – $400)">5,000 – 12,000 EGP ($150 – $400)</option>
+                <option value="12,000 – 25,000 EGP ($400 – $800)">12,000 – 25,000 EGP ($400 – $800)</option>
+                <option value="25,000+ EGP ($800+)">25,000+ EGP ($800+)</option>
+              </select>
+            </div>
+
+            <div class="form-field full">
+              <label for="bookingDesc">Project Description</label>
+              <textarea id="bookingDesc" required placeholder="Share your project vision, location, deliverables, references, or special requirements..."></textarea>
+            </div>
+
+            <div class="form-field full">
+              <button type="submit" class="btn btn-gold" style="width: 100%; padding: 18px 32px;">
+                <span>Request Your Quote — Let’s Make It Happen!</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

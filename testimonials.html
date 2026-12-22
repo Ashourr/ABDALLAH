@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials — ABDALLAH | Photographer & Visual Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="testimonials">
+  <div id="site-header"></div>
+
+  <main class="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow" data-hero>06 — Testimonials</div>
+        <h1 class="display-title" data-hero>What Clients <span class="text-gold">Say</span></h1>
+        <p class="lead-text" style="margin-top: 18px;" data-hero>
+          Every project is an opportunity to build trust and create something meaningful. I’m always committed to delivering quality, creativity, and a professional experience.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="container">
+        <!-- Featured Spotlight Quote Carousel -->
+        <div class="lux-card featured-quote-box" data-reveal>
+          <div class="quote-mark">“</div>
+          <p class="featured-quote-text" id="featuredQuoteText"></p>
+          <div class="quote-author-row">
+            <div class="quote-author">
+              <div class="author-avatar" id="featuredAuthorAvatar">KM</div>
+              <div>
+                <strong id="featuredAuthorName" style="display: block; color: var(--silver-bright); font-size: 1.05rem;"></strong>
+                <span id="featuredAuthorRole" style="font-size: 0.84rem; color: var(--gold-primary);"></span>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-outline" id="quotePrev" style="padding: 10px 20px;">← Prev</button>
+              <button class="btn btn-gold" id="quoteNext" style="padding: 10px 20px;">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Dual Opposite-Direction Marquee -->
+        <div class="testimonials-marquee-wrap" id="testimonialsMarquee"></div>
+
+        <!-- CTA -->
+        <div class="lux-card" style="margin-top: 64px; padding: 44px 32px; text-align: center;" data-reveal>
+          <h2 class="section-title" style="margin-bottom: 14px;">Ready to Be Our Next <span class="text-gold">Success Story?</span></h2>
+          <p class="lead-text" style="margin: 0 auto 28px;">Let’s collaborate to bring your brand or visual concept to life with cinematic precision.</p>
+          <div class="btn-group" style="justify-content: center;">
+            <a href="booking.html" class="btn btn-gold" data-transition>Book Your Project</a>
+            <a href="contact.html" class="btn btn-outline" data-transition>Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/testimonials.js"></script>
+</body>
+</html>
