@@ -359,15 +359,6 @@
       });
     }
 
-    // Dynamic Gold Spotlight on .lux-card
-    document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.lux-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-    }, { passive: true });
-
     // Subtle 3D Tilt on [data-tilt] (Desktop / Fine Pointer Only)
     if (isFinePointer) {
       document.querySelectorAll('[data-tilt]').forEach((el) => {

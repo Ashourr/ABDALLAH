@@ -969,7 +969,7 @@ ul {
   transform: translateX(4px);
 }
 
-/* Luxury Glass Card with Dynamic Gold Spotlight */
+/* Luxury Glass Card */
 .lux-card {
   position: relative;
   background: var(--bg-card);
@@ -979,28 +979,11 @@ ul {
   -webkit-backdrop-filter: var(--glass-blur);
   overflow: hidden;
   transition: border-color 0.4s ease, transform 0.45s var(--ease-expo), box-shadow 0.45s ease;
-  --mx: 50%;
-  --my: 50%;
-}
-
-.lux-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(480px circle at var(--mx) var(--my), rgba(212, 175, 55, 0.14), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: 1;
 }
 
 .lux-card:hover {
   border-color: var(--border-gold);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(212, 175, 55, 0.08);
-}
-
-.lux-card:hover::before {
-  opacity: 1;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .lux-card > * {
