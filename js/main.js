@@ -29,10 +29,31 @@
 
     const overlays = document.createElement('div');
     overlays.innerHTML = `
+      <div class="ambient-orbs" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+      </div>
       <div class="film-grain"></div>
       <div class="scroll-progress" id="scrollProgress"></div>
       <div class="cursor-dot" id="cursorDot"></div>
       <div class="cursor-ring" id="cursorRing"></div>
+      <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" title="Back to Top">
+        <svg class="scroll-ring-svg" viewBox="0 0 56 56">
+          <defs>
+            <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7dc79"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#9c7a22"/>
+            </linearGradient>
+          </defs>
+          <circle class="scroll-ring-bg" cx="28" cy="28" r="26"></circle>
+          <circle class="scroll-ring-fill" id="scrollRingFill" cx="28" cy="28" r="26"></circle>
+        </svg>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+      </button>
       <div class="toast" id="toastNotify"></div>
     `;
     document.body.prepend(overlays);
@@ -226,15 +247,42 @@
     const toggle = document.getElementById('navToggle');
     const drawer = document.getElementById('mobileDrawer');
     const progress = document.getElementById('scrollProgress');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    const scrollRingFill = document.getElementById('scrollRingFill');
+    const ringCircumference = 163.36;
 
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
       if (navbar) navbar.classList.toggle('scrolled', y > 30);
+
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+
       if (progress) {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? (y / docH) * 100 : 0;
-        progress.style.width = pct + '%';
+        progress.style.width = (ratio * 100) + '%';
       }
+      if (scrollTopBtn) {
+        scrollTopBtn.classList.toggle('visible', y > 320);
+      }
+      if (scrollRingFill) {
+        scrollRingFill.style.strokeDashoffset = ringCircumference * (1 - ratio);
+      }
+    }, { passive: true });
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // Subtle Golden Aperture Ripple on Click
+    document.addEventListener('click', (e) => {
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 680);
     }, { passive: true });
 
     if (toggle && drawer) {
